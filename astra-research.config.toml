@@ -1,0 +1,12 @@
+# 可选配置示例。脚本不自动加载本文件。
+# 按客户端支持情况配置模型和推理档位，无须填写账号或密钥。
+# model = "gpt-6.3-astra"
+# model_reasoning_effort = "ultra"
+sandbox_mode = "read-only"
+approval_policy = "on-request"
+web_search = "disabled"
+
+[agents]
+enabled = false
+# 若启用，按实际需求选择并发上限。
+# max_concurrent_threads_per_session = 3

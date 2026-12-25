@@ -1,0 +1,4 @@
+interface:
+  display_name: "受控科研循环"
+  short_description: "分批并行调查、核对原始证据，在预算内迭代实验并保存交接"
+  default_prompt: "用 $bounded-autoresearch 按我的研究问题、证据标准和预算推进下一阶段。"
