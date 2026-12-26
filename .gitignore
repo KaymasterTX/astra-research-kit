@@ -41,6 +41,7 @@ __pycache__/
 !/astra-research.config.toml
 !/ultra_rounds.py
 !/test_rounds.py
+!/Preview.cmd
 !/LICENSE*
 !/NOTICE*
 !/THIRD_PARTY*

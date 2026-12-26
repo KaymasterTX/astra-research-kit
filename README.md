@@ -1,5 +1,9 @@
 # Astra Research Kit · 长程科研工具包
 
+**[下载 Windows x64 便携版](https://github.com/KaymasterTX/astra-research-kit/releases/latest)**。在 Assets 中选择 `astra-research-kit-v1.0.0-win-x64.zip`，全部解压后双击 **`Preview.cmd`**。预览自带 Python，无需登录、联网或安装软件。GitHub 自动生成的 Source code 压缩包不含运行时。
+
+预览只显示计划。**真实审查需要自行安装并登录 Codex CLI，确认资料有权提交且接受可能产生的费用后，手动加上 `--run`。** 下载包不含账号、密钥或模型额度。
+
 把一个科研问题拆成最多三轮审查，保存每轮的证据、反例与待核实事项。适合用来准备文献综述、讨论实验设计，或在不同会话间交接尚未完成的课题。
 
 | 想做的事 | 入口 |
@@ -12,7 +16,14 @@
 
 ## 先在本机预览
 
-需要 Python 3.10 及以上版本，只用标准库。在仓库根目录运行以下命令。**预览无需安装 Codex CLI，不联网、不创建结果目录、不消耗模型额度。**
+使用便携版时，在解压目录打开 PowerShell，先执行下行命令。随后本页命令中的 `python` 均可改为 `& $py`。该变量只在当前窗口有效。
+
+```powershell
+$py = '.\runtime\python.exe'
+& $py -B -X utf8 ultra_rounds.py --brief example-brief.md --out trial-01 --rounds 1
+```
+
+源码版需要 Python 3.10 及以上版本，只用标准库。在仓库根目录运行以下命令。**预览无需安装 Codex CLI，不联网、不创建结果目录、不消耗模型额度。**
 
 ```powershell
 python -X utf8 ultra_rounds.py --brief example-brief.md --out trial-01 --rounds 1
@@ -67,6 +78,8 @@ python -B -X utf8 -m unittest -v
 测试模拟 CLI 返回，覆盖预览、可选参数、拒绝覆盖已有目录、多轮交接、异常输出、停止与重复结果检测。测试不发起模型调用，无法保证特定账号或版本支持全部参数。
 
 ## 署名分享与商业授权
+
+Windows 便携版内含 CPython 3.13.17 x64 及配套组件，许可见解压目录的 `runtime\LICENSE.txt`。嵌入式解释器只供本工具使用，不修改系统 PATH。
 
 欢迎署名分享原版及非商业修改版。请注明 [KaymasterTX](https://github.com/KaymasterTX) 和[项目出处](https://github.com/KaymasterTX/astra-research-kit)，保留许可及版权声明，并说明所做修改。**商业使用须事先取得明确书面授权。**
 

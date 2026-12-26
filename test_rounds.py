@@ -56,6 +56,15 @@ class ResearchTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             kit.main(self.args + ["--run"])
 
+    def test_invalid_brief_encoding(self):
+        self.brief.write_bytes(b"\xff\xfeX\x00")
+        with redirect_stderr(io.StringIO()) as errors, self.assertRaises(SystemExit) as stopped:
+            kit.main(self.args + ["--run"])
+        self.assertEqual(stopped.exception.code, 2)
+        self.assertIn("UTF-8", errors.getvalue())
+        self.assertNotIn("Traceback", errors.getvalue())
+        self.assertFalse(self.out.exists())
+
     def test_handoff_and_early_finish(self):
         prompts = []
 

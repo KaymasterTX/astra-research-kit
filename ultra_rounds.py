@@ -167,7 +167,12 @@ def main(argv=None):
         p.error("各时限需在 1 到 240 分钟之间")
     if not args.brief.is_file() or args.brief.stat().st_size > 60000:
         p.error("请提供不超过 60000 字节的说明文件")
-    brief = args.brief.read_text(encoding="utf-8-sig").strip()
+    try:
+        brief = args.brief.read_text(encoding="utf-8-sig").strip()
+    except UnicodeDecodeError:
+        p.error("无法读取课题说明。请将文件另存为 UTF-8 编码的纯文本后重试。")
+    except OSError:
+        p.error("无法打开课题说明。请检查文件位置和读取权限。")
     if not brief or "【待填" in brief:
         p.error("先填完课题说明")
     folder = args.out.absolute()
